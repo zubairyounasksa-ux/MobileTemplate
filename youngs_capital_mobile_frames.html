@@ -1,0 +1,355 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+.wrap{background:#1a1a1a;padding:16px 12px 20px;border-radius:16px}
+.tab-row{display:flex;gap:6px;margin-bottom:16px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.tab-row::-webkit-scrollbar{display:none}
+.tb{flex-shrink:0;padding:7px 16px;border-radius:20px;border:1.5px solid #4CAF50;background:transparent;color:#4CAF50;font-size:11px;font-weight:700;cursor:pointer}
+.tb.on{background:#4CAF50;color:#fff}
+.frames{display:flex;justify-content:center}
+.phone{width:320px;border-radius:40px;border:3px solid #2a2a2a;background:#f2f6f2;overflow:hidden;position:relative}
+.phone::before{content:'';display:block;width:90px;height:24px;background:#1a1a1a;border-radius:0 0 16px 16px;margin:0 auto;position:relative;z-index:10}
+.phone::after{content:'';display:block;width:80px;height:4px;background:#2a2a2a;border-radius:2px;margin:8px auto 0}
+.scr{display:none;min-height:580px}
+.scr.on{display:block}
+
+.g-header{background:#1b5e20;padding:16px 16px 22px}
+.logo-r{display:flex;align-items:center;gap:8px;margin-bottom:16px}
+.logo-r svg{width:30px;height:30px;flex-shrink:0}
+.logo-t{font-size:14px;font-weight:800;color:#fff;line-height:1.1}
+.logo-s{font-size:7px;letter-spacing:2.5px;color:rgba(255,255,255,.55);text-transform:uppercase;margin-top:1px}
+.user-card{background:rgba(0,0,0,.2);border-radius:13px;padding:11px 13px;display:flex;align-items:center;gap:9px}
+.av{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:800;flex-shrink:0}
+.uid{font-size:13px;font-weight:700;color:#fff}
+.uemail{font-size:10px;color:rgba(255,255,255,.55);margin-top:1px}
+.real-pill{margin-left:auto;background:#4CAF50;border-radius:20px;padding:4px 10px;font-size:9px;color:#fff;font-weight:700;white-space:nowrap}
+
+.banner{margin:10px 12px 6px;border-radius:14px;background:#0a1f5c;padding:13px 12px;display:flex;align-items:center;gap:9px}
+.bn-t{font-size:13px;font-weight:800;color:#fff}
+.bn-s{font-size:10px;color:rgba(255,255,255,.6);margin-top:3px;line-height:1.4}
+.bn-go{margin-left:auto;flex-shrink:0;background:#4CAF50;border-radius:16px;padding:6px 11px;font-size:11px;color:#fff;font-weight:700}
+.ph-sm{width:38px;height:48px;flex-shrink:0}
+
+.logout-b{display:block;margin:7px 12px 14px;background:#1b5e20;color:#fff;border:none;border-radius:13px;width:calc(100% - 24px);padding:13px;font-size:14px;font-weight:700;cursor:pointer}
+.virt-b{display:block;margin:0 12px 7px;border:1.5px solid #a5d6a7;border-radius:13px;width:calc(100% - 24px);padding:11px;font-size:12px;font-weight:600;color:#1b5e20;background:transparent;text-align:center;cursor:pointer}
+</style>
+
+<svg width="0" height="0" style="position:absolute">
+<defs>
+<symbol id="YL" viewBox="0 0 30 30" fill="none">
+  <polygon points="15,2 28,26 2,26" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>
+  <polygon points="15,9 23,25 7,25" fill="#fff" opacity=".2"/>
+  <polygon points="15,9 21,21 9,21" fill="#fff" opacity=".65"/>
+</symbol>
+<symbol id="YLg" viewBox="0 0 30 30" fill="none">
+  <polygon points="15,2 28,26 2,26" fill="none" stroke="#4CAF50" stroke-width="2.2" stroke-linejoin="round"/>
+  <polygon points="15,9 23,25 7,25" fill="#4CAF50" opacity=".2"/>
+  <polygon points="15,9 21,21 9,21" fill="#4CAF50" opacity=".65"/>
+</symbol>
+<symbol id="PH" viewBox="0 0 38 48">
+  <rect x="2" y="1" width="34" height="46" rx="5" fill="#061228" stroke="#0d2050" stroke-width="1"/>
+  <rect x="6" y="6" width="26" height="32" rx="2" fill="#0a1c3a"/>
+  <circle cx="19" cy="44" r="2" fill="#0d2050"/>
+  <rect x="11" y="11" width="16" height="1.8" rx=".9" fill="#4CAF50" opacity=".9"/>
+  <rect x="8" y="15" width="22" height="1" rx=".5" fill="#1a4080" opacity=".5"/>
+  <rect x="8" y="18" width="16" height="1" rx=".5" fill="#1a4080" opacity=".35"/>
+  <polyline points="8,30 12,25 16,27 20,22 25,26 30,19" fill="none" stroke="#4CAF50" stroke-width="1.2" stroke-linejoin="round"/>
+</symbol>
+<symbol id="IH" viewBox="0 0 20 20" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.5L10 2l8 6.5V18a1 1 0 01-1 1H3a1 1 0 01-1-1z"/><polyline points="7,19 7,11 13,11 13,19"/></symbol>
+<symbol id="IT" viewBox="0 0 20 20" fill="none" stroke-width="1.6" stroke-linecap="round"><polyline points="19,5 11,13 7,9 1,15"/><polyline points="13,5 19,5 19,11"/></symbol>
+<symbol id="II" viewBox="0 0 20 20" fill="none" stroke-width="1.6" stroke-linecap="round"><rect x="2" y="2" width="6" height="6" rx="1"/><rect x="12" y="2" width="6" height="6" rx="1"/><rect x="2" y="12" width="6" height="6" rx="1"/><rect x="12" y="12" width="6" height="6" rx="1"/></symbol>
+<symbol id="IW" viewBox="0 0 20 20" fill="none" stroke-width="1.6" stroke-linecap="round"><rect x="1" y="4" width="18" height="13" rx="2"/><line x1="1" y1="9" x2="19" y2="9"/><line x1="4" y1="13" x2="8" y2="13"/></symbol>
+<symbol id="IS" viewBox="0 0 20 20" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M12 2H4a2 2 0 00-2 2v12a2 2 0 002 2h12a2 2 0 002-2V7z"/><polyline points="12,2 12,7 17,7"/><line x1="6" y1="11" x2="14" y2="11"/><line x1="6" y1="14" x2="10" y2="14"/></symbol>
+<symbol id="IC" viewBox="0 0 20 20" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M19 14.5v2.5a2 2 0 01-2.18 2A17.5 17.5 0 012.5 4.68 2 2 0 014.5 2.5H7a2 2 0 012 1.72c.12.9.34 1.78.65 2.62a2 2 0 01-.45 2.11L8.09 9.9a14 14 0 005.5 5.5l1.05-1.11a2 2 0 012.11-.45c.84.31 1.72.53 2.62.65A2 2 0 0119 14.5z"/></symbol>
+<symbol id="IG" viewBox="0 0 20 20" fill="none" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="3"/><path d="M16.5 13a1.5 1.5 0 00.3 1.65l.05.05a2 2 0 010 2.83 2 2 0 01-2.83 0l-.05-.06A1.5 1.5 0 0012.33 17a1.5 1.5 0 00-.91 1.37V19a2 2 0 01-4 0v-.09A1.5 1.5 0 007 18.54a1.5 1.5 0 00-1.65.3l-.06.05a2 2 0 01-2.83-2.83l.06-.06A1.5 1.5 0 003.82 14a1.5 1.5 0 00-1.37-.91H2a2 2 0 010-4h.09A1.5 1.5 0 003.46 8a1.5 1.5 0 00-.3-1.65l-.05-.06a2 2 0 012.83-2.83l.06.06A1.5 1.5 0 008 3.82a1.5 1.5 0 00.91-1.37V2a2 2 0 014 0v.09a1.5 1.5 0 00.91 1.37 1.5 1.5 0 001.65-.3l.06-.06a2 2 0 012.83 2.83l-.06.06A1.5 1.5 0 0017 8a1.5 1.5 0 001.37.91H19a2 2 0 010 4h-.09a1.5 1.5 0 00-1.37.91z"/></symbol>
+<symbol id="IP" viewBox="0 0 20 20" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M15 2H5a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V4a2 2 0 00-2-2z"/><line x1="7" y1="7" x2="13" y2="7"/><line x1="7" y1="11" x2="11" y2="11"/></symbol>
+</defs>
+</svg>
+
+<div class="wrap">
+  <div class="tab-row">
+    <button class="tb on" onclick="sw(1)">Option 1</button>
+    <button class="tb" onclick="sw(2)">Option 2</button>
+    <button class="tb" onclick="sw(3)">Option 3</button>
+    <button class="tb" onclick="sw(4)">Option 4</button>
+    <button class="tb" onclick="sw(5)">Option 5</button>
+  </div>
+  <div class="frames">
+    <div class="phone">
+
+      <!-- ══ SCREEN 1: Dark Forest Green Cards ══ -->
+      <div class="scr on" id="s1" style="background:#0d180d">
+        <div style="background:#132213;padding:15px 15px 20px">
+          <div class="logo-r"><svg><use href="#YL"/></svg><div><div class="logo-t">Youngs Capital</div><div class="logo-s">Financial Consultant</div></div></div>
+          <div class="user-card">
+            <div class="av">UK</div>
+            <div><div class="uid">611YCF111</div><div class="uemail">umer.kharl@gmail.com</div></div>
+            <div class="real-pill">Real</div>
+          </div>
+        </div>
+        <div style="padding:12px 12px 4px;font-size:9px;font-weight:700;color:#2e5e2e;letter-spacing:2px;text-transform:uppercase">Menu</div>
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:0 12px">
+          <div style="background:#132213;border:1px solid #1e3a1e;border-radius:14px;padding:14px 12px 11px;cursor:pointer">
+            <div style="width:36px;height:36px;border-radius:10px;background:#1e3a1e;display:flex;align-items:center;justify-content:center;margin-bottom:8px"><svg width="18" height="18" stroke="#4CAF50"><use href="#IH"/></svg></div>
+            <div style="font-size:12px;font-weight:700;color:#b8ddb8">Home</div><div style="font-size:10px;color:#2e5e2e;margin-top:1px">Dashboard</div>
+          </div>
+          <div style="background:#132213;border:1.5px solid #4CAF50;border-radius:14px;padding:14px 12px 11px;cursor:pointer">
+            <div style="width:36px;height:36px;border-radius:10px;background:#1e3a1e;display:flex;align-items:center;justify-content:center;margin-bottom:8px"><svg width="18" height="18" stroke="#4CAF50"><use href="#IT"/></svg></div>
+            <div style="font-size:12px;font-weight:700;color:#b8ddb8">Trade</div><div style="font-size:10px;color:#2e5e2e;margin-top:1px">Buy &amp; Sell</div>
+          </div>
+          <div style="background:#132213;border:1px solid #1e3a1e;border-radius:14px;padding:14px 12px 11px;cursor:pointer">
+            <div style="width:36px;height:36px;border-radius:10px;background:#1e3a1e;display:flex;align-items:center;justify-content:center;margin-bottom:8px"><svg width="18" height="18" stroke="#4CAF50"><use href="#II"/></svg></div>
+            <div style="font-size:12px;font-weight:700;color:#b8ddb8">Indices</div><div style="font-size:10px;color:#2e5e2e;margin-top:1px">Live markets</div>
+          </div>
+          <div style="background:#132213;border:1px solid #1e3a1e;border-radius:14px;padding:14px 12px 11px;cursor:pointer">
+            <div style="width:36px;height:36px;border-radius:10px;background:#1e3a1e;display:flex;align-items:center;justify-content:center;margin-bottom:8px"><svg width="18" height="18" stroke="#4CAF50"><use href="#IW"/></svg></div>
+            <div style="font-size:12px;font-weight:700;color:#b8ddb8">Withdraw</div><div style="font-size:10px;color:#2e5e2e;margin-top:1px">Funds</div>
+          </div>
+          <div style="background:#132213;border:1px solid #1e3a1e;border-radius:14px;padding:14px 12px 11px;cursor:pointer;position:relative">
+            <span style="position:absolute;top:8px;right:8px;background:#f5a623;color:#fff;font-size:7px;font-weight:700;padding:1px 5px;border-radius:4px">NEW</span>
+            <div style="width:36px;height:36px;border-radius:10px;background:#1e3a1e;display:flex;align-items:center;justify-content:center;margin-bottom:8px"><svg width="18" height="18" stroke="#4CAF50"><use href="#IS"/></svg></div>
+            <div style="font-size:12px;font-weight:700;color:#b8ddb8">Statement</div><div style="font-size:10px;color:#2e5e2e;margin-top:1px">Reports</div>
+          </div>
+          <div style="background:#132213;border:1px solid #1e3a1e;border-radius:14px;padding:14px 12px 11px;cursor:pointer;position:relative">
+            <span style="position:absolute;top:8px;right:8px;background:#f5a623;color:#fff;font-size:7px;font-weight:700;padding:1px 5px;border-radius:4px">NEW</span>
+            <div style="width:36px;height:36px;border-radius:10px;background:#1e3a1e;display:flex;align-items:center;justify-content:center;margin-bottom:8px"><svg width="18" height="18" stroke="#4CAF50"><use href="#IP"/></svg></div>
+            <div style="font-size:12px;font-weight:700;color:#b8ddb8">Change</div><div style="font-size:10px;color:#2e5e2e;margin-top:1px">Preferences</div>
+          </div>
+          <div style="background:#132213;border:1px solid #1e3a1e;border-radius:14px;padding:14px 12px 11px;cursor:pointer">
+            <div style="width:36px;height:36px;border-radius:10px;background:#1e3a1e;display:flex;align-items:center;justify-content:center;margin-bottom:8px"><svg width="18" height="18" stroke="#4CAF50"><use href="#IC"/></svg></div>
+            <div style="font-size:12px;font-weight:700;color:#b8ddb8">Contact</div><div style="font-size:10px;color:#2e5e2e;margin-top:1px">Support</div>
+          </div>
+          <div style="background:#132213;border:1px solid #1e3a1e;border-radius:14px;padding:14px 12px 11px;cursor:pointer">
+            <div style="width:36px;height:36px;border-radius:10px;background:#1e3a1e;display:flex;align-items:center;justify-content:center;margin-bottom:8px"><svg width="18" height="18" stroke="#4CAF50"><use href="#IG"/></svg></div>
+            <div style="font-size:12px;font-weight:700;color:#b8ddb8">Settings</div><div style="font-size:10px;color:#2e5e2e;margin-top:1px">Config</div>
+          </div>
+        </div>
+        <div class="virt-b" style="color:#4CAF50;border-color:#1e3a1e;margin-top:10px">Switch to Virtual Trading</div>
+        <div class="banner">
+          <svg class="ph-sm"><use href="#PH"/></svg>
+          <div><div class="bn-t">Top Notch App</div><div class="bn-s">Manage your portfolio anytime, anywhere.</div></div>
+          <div class="bn-go">Go ›</div>
+        </div>
+        <button class="logout-b">Logout</button>
+      </div>
+
+      <!-- ══ SCREEN 2: Light Green Hero + Rounded List Card ══ -->
+      <div class="scr" id="s2" style="background:#eef4ee">
+        <div class="g-header">
+          <div class="logo-r"><svg><use href="#YL"/></svg><div><div class="logo-t">Youngs Capital</div><div class="logo-s">Financial Consultant</div></div></div>
+          <div class="user-card"><div class="av">UK</div><div><div class="uid">611YCF111</div><div class="uemail">umer.kharl@gmail.com</div></div><div class="real-pill">Real</div></div>
+        </div>
+        <div style="margin:-13px 12px 0;background:#fff;border-radius:18px;border:1px solid #deeede;overflow:hidden">
+          <div style="display:flex;align-items:center;gap:11px;padding:12px 13px;border-bottom:1px solid #edf5ed;cursor:pointer">
+            <div style="width:38px;height:38px;border-radius:11px;background:#e8f5e9;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="18" height="18" stroke="#1b5e20"><use href="#IH"/></svg></div>
+            <div style="flex:1"><div style="font-size:13px;font-weight:700;color:#111">Home</div><div style="font-size:10px;color:#888;margin-top:1px">Dashboard overview</div></div>
+            <span style="color:#ccc;font-size:16px">›</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:11px;padding:12px 13px;border-bottom:1px solid #edf5ed;cursor:pointer">
+            <div style="width:38px;height:38px;border-radius:11px;background:#e8f5e9;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="18" height="18" stroke="#1b5e20"><use href="#IT"/></svg></div>
+            <div style="flex:1"><div style="font-size:13px;font-weight:700;color:#111">Trade</div><div style="font-size:10px;color:#888;margin-top:1px">Buy &amp; sell orders</div></div>
+            <span style="color:#ccc;font-size:16px">›</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:11px;padding:12px 13px;border-bottom:1px solid #edf5ed;cursor:pointer">
+            <div style="width:38px;height:38px;border-radius:11px;background:#e8f5e9;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="18" height="18" stroke="#1b5e20"><use href="#II"/></svg></div>
+            <div style="flex:1"><div style="font-size:13px;font-weight:700;color:#111">Indices</div><div style="font-size:10px;color:#888;margin-top:1px">Live market data</div></div>
+            <span style="color:#ccc;font-size:16px">›</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:11px;padding:12px 13px;border-bottom:1px solid #edf5ed;cursor:pointer">
+            <div style="width:38px;height:38px;border-radius:11px;background:#e8f5e9;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="18" height="18" stroke="#1b5e20"><use href="#IW"/></svg></div>
+            <div style="flex:1"><div style="font-size:13px;font-weight:700;color:#111">Withdraw Funds</div><div style="font-size:10px;color:#888;margin-top:1px">Transfer to bank</div></div>
+            <span style="color:#ccc;font-size:16px">›</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:11px;padding:12px 13px;border-bottom:1px solid #edf5ed;cursor:pointer">
+            <div style="width:38px;height:38px;border-radius:11px;background:#e8f5e9;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="18" height="18" stroke="#1b5e20"><use href="#IS"/></svg></div>
+            <div style="flex:1"><div style="font-size:13px;font-weight:700;color:#111">Account Statement</div><div style="font-size:10px;color:#888;margin-top:1px">Reports &amp; history</div></div>
+            <span style="background:#f5a623;color:#fff;font-size:8px;font-weight:700;padding:2px 6px;border-radius:6px">NEW</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:11px;padding:12px 13px;border-bottom:1px solid #edf5ed;cursor:pointer">
+            <div style="width:38px;height:38px;border-radius:11px;background:#e8f5e9;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="18" height="18" stroke="#1b5e20"><use href="#IP"/></svg></div>
+            <div style="flex:1"><div style="font-size:13px;font-weight:700;color:#111">Change</div><div style="font-size:10px;color:#888;margin-top:1px">Account preferences</div></div>
+            <span style="background:#f5a623;color:#fff;font-size:8px;font-weight:700;padding:2px 6px;border-radius:6px">NEW</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:11px;padding:12px 13px;border-bottom:1px solid #edf5ed;cursor:pointer">
+            <div style="width:38px;height:38px;border-radius:11px;background:#e8f5e9;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="18" height="18" stroke="#1b5e20"><use href="#IC"/></svg></div>
+            <div style="flex:1"><div style="font-size:13px;font-weight:700;color:#111">Contact</div><div style="font-size:10px;color:#888;margin-top:1px">Customer support</div></div>
+            <span style="color:#ccc;font-size:16px">›</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:11px;padding:12px 13px;cursor:pointer">
+            <div style="width:38px;height:38px;border-radius:11px;background:#e8f5e9;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="18" height="18" stroke="#1b5e20"><use href="#IG"/></svg></div>
+            <div style="flex:1"><div style="font-size:13px;font-weight:700;color:#111">Settings</div><div style="font-size:10px;color:#888;margin-top:1px">App preferences</div></div>
+            <span style="color:#ccc;font-size:16px">›</span>
+          </div>
+        </div>
+        <div class="virt-b" style="margin-top:12px">Switch to Virtual Trading</div>
+        <div class="banner"><svg class="ph-sm"><use href="#PH"/></svg><div><div class="bn-t">Top Notch App</div><div class="bn-s">Manage your portfolio anytime, anywhere.</div></div><div class="bn-go">Go ›</div></div>
+        <button class="logout-b">Logout</button>
+      </div>
+
+      <!-- ══ SCREEN 3: White + Green Left-Accent Grid ══ -->
+      <div class="scr" id="s3" style="background:#f2f6f2">
+        <div class="g-header">
+          <div class="logo-r"><svg><use href="#YL"/></svg><div><div class="logo-t">Youngs Capital</div><div class="logo-s">Financial Consultant</div></div></div>
+          <div class="user-card"><div class="av">UK</div><div><div class="uid">611YCF111</div><div class="uemail">umer.kharl@gmail.com</div></div><div class="real-pill">Real</div></div>
+        </div>
+        <div style="padding:12px 12px 6px;font-size:9px;font-weight:700;color:#999;letter-spacing:2px;text-transform:uppercase">Quick Access</div>
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:0 12px">
+          <div style="background:#fff;border:1px solid #e2eee2;border-left:3px solid #4CAF50;border-radius:0 12px 12px 0;padding:14px 12px 11px;cursor:pointer">
+            <svg width="20" height="20" stroke="#1b5e20" style="display:block;margin-bottom:8px"><use href="#IH"/></svg>
+            <div style="font-size:12px;font-weight:700;color:#111">Home</div><div style="font-size:10px;color:#888;margin-top:1px">Dashboard</div>
+          </div>
+          <div style="background:#fff;border:1px solid #e2eee2;border-left:3px solid #4CAF50;border-radius:0 12px 12px 0;padding:14px 12px 11px;cursor:pointer">
+            <svg width="20" height="20" stroke="#1b5e20" style="display:block;margin-bottom:8px"><use href="#IT"/></svg>
+            <div style="font-size:12px;font-weight:700;color:#111">Trade</div><div style="font-size:10px;color:#888;margin-top:1px">Buy &amp; Sell</div>
+          </div>
+          <div style="background:#fff;border:1px solid #e2eee2;border-left:3px solid #4CAF50;border-radius:0 12px 12px 0;padding:14px 12px 11px;cursor:pointer">
+            <svg width="20" height="20" stroke="#1b5e20" style="display:block;margin-bottom:8px"><use href="#II"/></svg>
+            <div style="font-size:12px;font-weight:700;color:#111">Indices</div><div style="font-size:10px;color:#888;margin-top:1px">Live markets</div>
+          </div>
+          <div style="background:#fff;border:1px solid #e2eee2;border-left:3px solid #4CAF50;border-radius:0 12px 12px 0;padding:14px 12px 11px;cursor:pointer">
+            <svg width="20" height="20" stroke="#1b5e20" style="display:block;margin-bottom:8px"><use href="#IW"/></svg>
+            <div style="font-size:12px;font-weight:700;color:#111">Withdraw</div><div style="font-size:10px;color:#888;margin-top:1px">Funds</div>
+          </div>
+        </div>
+        <div style="padding:12px 12px 6px;font-size:9px;font-weight:700;color:#999;letter-spacing:2px;text-transform:uppercase">Account</div>
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:0 12px">
+          <div style="background:#fff;border:1px solid #e2eee2;border-left:3px solid #f5a623;border-radius:0 12px 12px 0;padding:14px 12px 11px;cursor:pointer;position:relative">
+            <span style="position:absolute;top:7px;right:7px;background:#f5a623;color:#fff;font-size:7px;font-weight:700;padding:1px 5px;border-radius:4px">NEW</span>
+            <svg width="20" height="20" stroke="#1b5e20" style="display:block;margin-bottom:8px"><use href="#IS"/></svg>
+            <div style="font-size:12px;font-weight:700;color:#111">Statement</div><div style="font-size:10px;color:#888;margin-top:1px">Reports</div>
+          </div>
+          <div style="background:#fff;border:1px solid #e2eee2;border-left:3px solid #f5a623;border-radius:0 12px 12px 0;padding:14px 12px 11px;cursor:pointer;position:relative">
+            <span style="position:absolute;top:7px;right:7px;background:#f5a623;color:#fff;font-size:7px;font-weight:700;padding:1px 5px;border-radius:4px">NEW</span>
+            <svg width="20" height="20" stroke="#1b5e20" style="display:block;margin-bottom:8px"><use href="#IP"/></svg>
+            <div style="font-size:12px;font-weight:700;color:#111">Change</div><div style="font-size:10px;color:#888;margin-top:1px">Preferences</div>
+          </div>
+          <div style="background:#fff;border:1px solid #e2eee2;border-left:3px solid #aaa;border-radius:0 12px 12px 0;padding:14px 12px 11px;cursor:pointer">
+            <svg width="20" height="20" stroke="#1b5e20" style="display:block;margin-bottom:8px"><use href="#IC"/></svg>
+            <div style="font-size:12px;font-weight:700;color:#111">Contact</div><div style="font-size:10px;color:#888;margin-top:1px">Support</div>
+          </div>
+          <div style="background:#fff;border:1px solid #e2eee2;border-left:3px solid #aaa;border-radius:0 12px 12px 0;padding:14px 12px 11px;cursor:pointer">
+            <svg width="20" height="20" stroke="#1b5e20" style="display:block;margin-bottom:8px"><use href="#IG"/></svg>
+            <div style="font-size:12px;font-weight:700;color:#111">Settings</div><div style="font-size:10px;color:#888;margin-top:1px">Config</div>
+          </div>
+        </div>
+        <div class="virt-b" style="margin-top:10px">Switch to Virtual Trading</div>
+        <div class="banner"><svg class="ph-sm"><use href="#PH"/></svg><div><div class="bn-t">Top Notch App</div><div class="bn-s">Manage your portfolio anytime, anywhere.</div></div><div class="bn-go">Go ›</div></div>
+        <button class="logout-b">Logout</button>
+      </div>
+
+      <!-- ══ SCREEN 4: Option 4 Refined (Original favourite) ══ -->
+      <div class="scr" id="s4" style="background:#f2f6f2">
+        <div class="g-header" style="padding-bottom:28px">
+          <div class="logo-r"><svg><use href="#YL"/></svg><div><div class="logo-t">Youngs Capital</div><div class="logo-s">Financial Consultant</div></div></div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <div style="width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.15);border:2.5px solid rgba(255,255,255,.38);display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;font-weight:800">UK</div>
+            <div><div style="font-size:14px;font-weight:800;color:#fff">611YCF111</div><div style="font-size:10px;color:rgba(255,255,255,.6);margin-top:1px">umer.kharl@gmail.com</div></div>
+            <div style="margin-left:auto;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:5px 11px;font-size:10px;color:#fff;font-weight:700">Real Trading</div>
+          </div>
+        </div>
+        <div style="background:#fff;margin:-14px 12px 0;border-radius:18px;border:1px solid #dff0df;overflow:hidden">
+          <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1px;background:#edf5ed">
+            <div style="background:#fff;padding:16px 13px 13px;cursor:pointer">
+              <div style="width:38px;height:38px;border-radius:11px;background:#e8f5e9;display:flex;align-items:center;justify-content:center;margin-bottom:9px"><svg width="19" height="19" stroke="#1b5e20"><use href="#IH"/></svg></div>
+              <div style="font-size:12px;font-weight:700;color:#111">Home</div><div style="font-size:10px;color:#888;margin-top:2px">Dashboard</div>
+            </div>
+            <div style="background:#fff;padding:16px 13px 13px;cursor:pointer">
+              <div style="width:38px;height:38px;border-radius:11px;background:#e8f5e9;display:flex;align-items:center;justify-content:center;margin-bottom:9px"><svg width="19" height="19" stroke="#1b5e20"><use href="#IT"/></svg></div>
+              <div style="font-size:12px;font-weight:700;color:#111">Trade</div><div style="font-size:10px;color:#888;margin-top:2px">Buy &amp; Sell</div>
+            </div>
+            <div style="background:#fff;padding:16px 13px 13px;cursor:pointer">
+              <div style="width:38px;height:38px;border-radius:11px;background:#e8f5e9;display:flex;align-items:center;justify-content:center;margin-bottom:9px"><svg width="19" height="19" stroke="#1b5e20"><use href="#II"/></svg></div>
+              <div style="font-size:12px;font-weight:700;color:#111">Indices</div><div style="font-size:10px;color:#888;margin-top:2px">Live markets</div>
+            </div>
+            <div style="background:#fff;padding:16px 13px 13px;cursor:pointer">
+              <div style="width:38px;height:38px;border-radius:11px;background:#e8f5e9;display:flex;align-items:center;justify-content:center;margin-bottom:9px"><svg width="19" height="19" stroke="#1b5e20"><use href="#IW"/></svg></div>
+              <div style="font-size:12px;font-weight:700;color:#111">Withdraw</div><div style="font-size:10px;color:#888;margin-top:2px">Funds</div>
+            </div>
+            <div style="background:#fff;padding:16px 13px 13px;cursor:pointer;position:relative">
+              <span style="position:absolute;top:8px;right:8px;background:#f5a623;color:#fff;font-size:7px;font-weight:700;padding:2px 5px;border-radius:5px">NEW</span>
+              <div style="width:38px;height:38px;border-radius:11px;background:#e8f5e9;display:flex;align-items:center;justify-content:center;margin-bottom:9px"><svg width="19" height="19" stroke="#1b5e20"><use href="#IS"/></svg></div>
+              <div style="font-size:12px;font-weight:700;color:#111">Statement</div><div style="font-size:10px;color:#888;margin-top:2px">Reports</div>
+            </div>
+            <div style="background:#fff;padding:16px 13px 13px;cursor:pointer;position:relative">
+              <span style="position:absolute;top:8px;right:8px;background:#f5a623;color:#fff;font-size:7px;font-weight:700;padding:2px 5px;border-radius:5px">NEW</span>
+              <div style="width:38px;height:38px;border-radius:11px;background:#e8f5e9;display:flex;align-items:center;justify-content:center;margin-bottom:9px"><svg width="19" height="19" stroke="#1b5e20"><use href="#IP"/></svg></div>
+              <div style="font-size:12px;font-weight:700;color:#111">Change</div><div style="font-size:10px;color:#888;margin-top:2px">Preferences</div>
+            </div>
+            <div style="background:#fff;padding:16px 13px 13px;cursor:pointer">
+              <div style="width:38px;height:38px;border-radius:11px;background:#e8f5e9;display:flex;align-items:center;justify-content:center;margin-bottom:9px"><svg width="19" height="19" stroke="#1b5e20"><use href="#IC"/></svg></div>
+              <div style="font-size:12px;font-weight:700;color:#111">Contact</div><div style="font-size:10px;color:#888;margin-top:2px">Support</div>
+            </div>
+            <div style="background:#fff;padding:16px 13px 13px;cursor:pointer">
+              <div style="width:38px;height:38px;border-radius:11px;background:#e8f5e9;display:flex;align-items:center;justify-content:center;margin-bottom:9px"><svg width="19" height="19" stroke="#1b5e20"><use href="#IG"/></svg></div>
+              <div style="font-size:12px;font-weight:700;color:#111">Settings</div><div style="font-size:10px;color:#888;margin-top:2px">Config</div>
+            </div>
+          </div>
+        </div>
+        <div class="virt-b" style="margin-top:12px">Switch to Virtual Trading</div>
+        <div class="banner"><svg class="ph-sm"><use href="#PH"/></svg><div><div class="bn-t">Top Notch App</div><div class="bn-s">Manage your portfolio anytime, anywhere.</div></div><div class="bn-go">Go ›</div></div>
+        <button class="logout-b">Logout</button>
+      </div>
+
+      <!-- ══ SCREEN 5: Featured rows + compact grid ══ -->
+      <div class="scr" id="s5" style="background:#f2f6f2">
+        <div class="g-header">
+          <div class="logo-r"><svg><use href="#YL"/></svg><div><div class="logo-t">Youngs Capital</div><div class="logo-s">Financial Consultant</div></div></div>
+          <div class="user-card"><div class="av">UK</div><div><div class="uid">611YCF111</div><div class="uemail">umer.kharl@gmail.com</div></div><div class="real-pill">Real</div></div>
+        </div>
+        <div style="padding:12px 12px 6px;font-size:9px;font-weight:700;color:#999;letter-spacing:2px;text-transform:uppercase">Featured</div>
+        <div style="display:flex;flex-direction:column;gap:7px;padding:0 12px">
+          <div style="background:#fff;border:1px solid #dff0df;border-radius:14px;padding:13px 14px;display:flex;align-items:center;gap:12px;cursor:pointer">
+            <div style="width:44px;height:44px;border-radius:13px;background:#1b5e20;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="22" height="22" stroke="#fff"><use href="#IT"/></svg></div>
+            <div style="flex:1"><div style="font-size:13px;font-weight:700;color:#111">Trade</div><div style="font-size:10px;color:#888;margin-top:2px">Execute buy &amp; sell orders instantly</div></div>
+            <span style="color:#c8e6c9;font-size:18px">›</span>
+          </div>
+          <div style="background:#fff;border:1px solid #dff0df;border-radius:14px;padding:13px 14px;display:flex;align-items:center;gap:12px;cursor:pointer">
+            <div style="width:44px;height:44px;border-radius:13px;background:#1b5e20;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="22" height="22" stroke="#fff"><use href="#II"/></svg></div>
+            <div style="flex:1"><div style="font-size:13px;font-weight:700;color:#111">Indices</div><div style="font-size:10px;color:#888;margin-top:2px">KSE 100 &amp; all live market data</div></div>
+            <span style="color:#c8e6c9;font-size:18px">›</span>
+          </div>
+        </div>
+        <div style="padding:12px 12px 6px;font-size:9px;font-weight:700;color:#999;letter-spacing:2px;text-transform:uppercase">All Sections</div>
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;padding:0 12px">
+          <div style="background:#fff;border:1px solid #e5ede5;border-radius:13px;padding:12px 11px;display:flex;align-items:center;gap:9px;cursor:pointer">
+            <div style="width:34px;height:34px;border-radius:10px;background:#e8f5e9;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="17" height="17" stroke="#1b5e20"><use href="#IH"/></svg></div>
+            <div><div style="font-size:12px;font-weight:700;color:#111">Home</div><div style="font-size:10px;color:#888">Overview</div></div>
+          </div>
+          <div style="background:#fff;border:1px solid #e5ede5;border-radius:13px;padding:12px 11px;display:flex;align-items:center;gap:9px;cursor:pointer">
+            <div style="width:34px;height:34px;border-radius:10px;background:#e8f5e9;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="17" height="17" stroke="#1b5e20"><use href="#IW"/></svg></div>
+            <div><div style="font-size:12px;font-weight:700;color:#111">Withdraw</div><div style="font-size:10px;color:#888">Funds</div></div>
+          </div>
+          <div style="background:#fff;border:1px solid #e5ede5;border-radius:13px;padding:12px 11px;display:flex;align-items:center;gap:9px;cursor:pointer;position:relative">
+            <div style="width:34px;height:34px;border-radius:10px;background:#fff7e6;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="17" height="17" stroke="#e65100"><use href="#IS"/></svg></div>
+            <div><div style="font-size:12px;font-weight:700;color:#111">Statement</div><div style="font-size:10px;color:#888">Reports</div></div>
+            <span style="position:absolute;top:6px;right:6px;background:#f5a623;color:#fff;font-size:7px;font-weight:700;padding:1px 5px;border-radius:4px">NEW</span>
+          </div>
+          <div style="background:#fff;border:1px solid #e5ede5;border-radius:13px;padding:12px 11px;display:flex;align-items:center;gap:9px;cursor:pointer;position:relative">
+            <div style="width:34px;height:34px;border-radius:10px;background:#fff7e6;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="17" height="17" stroke="#e65100"><use href="#IP"/></svg></div>
+            <div><div style="font-size:12px;font-weight:700;color:#111">Change</div><div style="font-size:10px;color:#888">Prefs</div></div>
+            <span style="position:absolute;top:6px;right:6px;background:#f5a623;color:#fff;font-size:7px;font-weight:700;padding:1px 5px;border-radius:4px">NEW</span>
+          </div>
+          <div style="background:#fff;border:1px solid #e5ede5;border-radius:13px;padding:12px 11px;display:flex;align-items:center;gap:9px;cursor:pointer">
+            <div style="width:34px;height:34px;border-radius:10px;background:#e8f5e9;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="17" height="17" stroke="#1b5e20"><use href="#IC"/></svg></div>
+            <div><div style="font-size:12px;font-weight:700;color:#111">Contact</div><div style="font-size:10px;color:#888">Support</div></div>
+          </div>
+          <div style="background:#fff;border:1px solid #e5ede5;border-radius:13px;padding:12px 11px;display:flex;align-items:center;gap:9px;cursor:pointer">
+            <div style="width:34px;height:34px;border-radius:10px;background:#e8f5e9;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="17" height="17" stroke="#1b5e20"><use href="#IG"/></svg></div>
+            <div><div style="font-size:12px;font-weight:700;color:#111">Settings</div><div style="font-size:10px;color:#888">Config</div></div>
+          </div>
+        </div>
+        <div class="virt-b" style="margin-top:10px">Switch to Virtual Trading</div>
+        <div class="banner"><svg class="ph-sm"><use href="#PH"/></svg><div><div class="bn-t">Top Notch App</div><div class="bn-s">Manage your portfolio anytime, anywhere.</div></div><div class="bn-go">Go ›</div></div>
+        <button class="logout-b">Logout</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+function sw(n){
+  document.querySelectorAll('.scr').forEach((s,i)=>s.classList.toggle('on',i===n-1));
+  document.querySelectorAll('.tb').forEach((b,i)=>b.classList.toggle('on',i===n-1));
+}
+</script>
